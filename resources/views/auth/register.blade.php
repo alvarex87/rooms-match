@@ -81,5 +81,8 @@
         ¿Ya tienes cuenta?
         <a href="{{ route('login') }}" class="text-indigo-600 font-semibold hover:underline">Inicia sesión</a>
     </p>
+    <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-6">
+    Aviso: utiliza únicamente datos ficticios de prueba; no introduzcas datos personales reales.
+</p>
 </div>
 @endsection
