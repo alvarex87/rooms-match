@@ -5,33 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Rooms-Match') — Alquiler de habitaciones por afinidad sectorial</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        petroleo: '#0F4C5C',
+                        'petroleo-dark': '#0A3642',
+                        coral: '#E36414',
+                        'coral-dark': '#C2520E',
+                        crema: '#FFF8F0',
+                        tinta: '#2B2D42',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-    <nav class="bg-white border-b border-slate-200">
+<body class="bg-crema text-tinta min-h-screen flex flex-col">
+    <nav class="bg-white border-b border-petroleo/15">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="text-xl font-bold text-indigo-600 tracking-tight">
+            <a href="{{ route('home') }}" class="text-xl font-bold text-petroleo tracking-tight">
                 Rooms-Match
             </a>
 
             <div class="flex items-center gap-4 text-sm font-medium">
                 @auth
                     @if (auth()->user()->role === 'administrador')
-                        <a href="{{ route('admin.index') }}" class="text-slate-700 hover:text-indigo-600">Admin</a>
+                        <a href="{{ route('admin.index') }}" class="text-tinta hover:text-petroleo">Admin</a>
                     @endif
-                    <a href="{{ route('dashboard') }}" class="text-slate-700 hover:text-indigo-600">Panel</a>
-                    <a href="{{ route('profile.edit') }}" class="text-slate-700 hover:text-indigo-600">Mi perfil</a>
-                    <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                    <a href="{{ route('dashboard') }}" class="text-tinta hover:text-petroleo">Panel</a>
+                    <a href="{{ route('profile.edit') }}" class="text-tinta hover:text-petroleo">Mi perfil</a>
+                    <span class="px-2.5 py-1 rounded-full bg-petroleo/10 text-petroleo text-xs font-semibold">
                         {{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})
                     </span>
                     <form method="POST" action="{{ route('logout') }}" class="inline">
                         @csrf
-                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-crema hover:bg-petroleo/10 text-tinta border border-petroleo/20">
                             Cerrar sesión
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="text-slate-700 hover:text-indigo-600">Iniciar sesión</a>
-                    <a href="{{ route('register') }}" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white">
+                    <a href="{{ route('login') }}" class="text-tinta hover:text-petroleo">Iniciar sesión</a>
+                    <a href="{{ route('register') }}" class="px-4 py-2 rounded-lg bg-petroleo hover:bg-petroleo-dark text-white">
                         Registrarse
                     </a>
                 @endauth
@@ -60,9 +76,9 @@
         @yield('content')
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 space-x-3">
+    <footer class="bg-white border-t border-petroleo/15 py-4 text-center text-xs text-tinta/75 space-x-3">
         <span>Rooms-Match · Proyecto de Desarrollo de Aplicaciones Web (DAW)</span>
-        <a href="{{ route('privacy') }}" class="underline hover:text-indigo-700">Política de privacidad</a>
+        <a href="{{ route('privacy') }}" class="underline text-petroleo hover:text-coral">Política de privacidad</a>
     </footer>
 </body>
 </html>

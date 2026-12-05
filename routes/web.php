@@ -27,6 +27,10 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
+    Route::get('/admin', function () {
+        return view('dashboard');
+    })->middleware('role:administrador')->name('admin.index');
+
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
 });

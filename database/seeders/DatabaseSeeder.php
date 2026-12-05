@@ -13,8 +13,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(SectorSeeder::class);
 
-        $techSector = Sector::where('name', 'Tecnología e Informática')->first();
-        $healthSector = Sector::where('name', 'Sanidad y Salud')->first();
+        $techSector = Sector::where('name', 'Tecnología y teletrabajo')->first();
+        $healthSector = Sector::where('name', 'Sanitario')->first();
 
         User::firstOrCreate(
             ['email' => 'admin@roomsmatch.es'],

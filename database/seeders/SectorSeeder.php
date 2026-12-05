@@ -10,13 +10,13 @@ class SectorSeeder extends Seeder
     public function run(): void
     {
         $sectors = [
-            'Tecnología e Informática',
-            'Sanidad y Salud',
-            'Educación y Docencia',
-            'Hostelería y Turismo',
-            'Ingeniería y Construcción',
-            'Comercio y Logística',
-            'Administración y Finanzas',
+            'Sanitario',
+            'Educación',
+            'Administración pública',
+            'Estudiante',
+            'Opositor',
+            'Tecnología y teletrabajo',
+            'Otro',
         ];
 
         foreach ($sectors as $name) {
