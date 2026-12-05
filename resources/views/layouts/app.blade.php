@@ -11,6 +11,7 @@
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="text-xl font-bold text-indigo-600 tracking-tight">
                 Rooms-Match
+                <a href="{{ route('rooms.index') }}" class="text-slate-700 hover:text-indigo-600">Habitaciones</a>
             </a>
 
             <div class="flex items-center gap-4 text-sm font-medium">
